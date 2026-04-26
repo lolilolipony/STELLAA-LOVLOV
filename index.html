@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semangat UTBK 💛</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
+      color: white;
+      text-align: center;
+    }
+
+    .slide {
+      display: none;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    h1 {
+      font-size: 24px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #ff9aa2;
+      color: white;
+      font-size: 16px;
+    }
+
+    .controls {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+
+    .music-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #fff;
+      color: #000;
+      border-radius: 50%;
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3" type="audio/mp3">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<div class="slide active">
+  <h1>Hai kamu 💛</h1>
+  <p>Hari ini hari penting kamu...</p>
+</div>
+
+<div class="slide">
+  <h1>Aku tau kamu capek 😢</h1>
+  <p>Tapi kamu udah sejauh ini!</p>
+</div>
+
+<div class="slide">
+  <h1>UTBK bukan segalanya</h1>
+  <p>Tapi kamu sudah hebat banget sampai di titik ini 💪</p>
+</div>
+
+<div class="slide">
+  <h1>Semangat ya! ✨</h1>
+  <p>Aku selalu dukung kamu 💛</p>
+</div>
+
+<div class="slide">
+  <h1>Good luck!! 🍀</h1>
+  <p>Jangan lupa tarik nafas... kamu pasti bisa!</p>
+</div>
+
+<div class="controls">
+  <button onclick="prevSlide()">⬅️</button>
+  <button onclick="nextSlide()">➡️</button>
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll(".slide");
+  const music = document.getElementById("bgm");
+
+  function showSlide(index) {
+    slides.forEach(s => s.classList.remove("active"));
+    slides[index].classList.add("active");
+  }
+
+  function nextSlide() {
+    if (current < slides.length - 1) {
+      current++;
+      showSlide(current);
+    }
+  }
+
+  function prevSlide() {
+    if (current > 0) {
+      current--;
+      showSlide(current);
+    }
+  }
+
+  function toggleMusic() {
+    if (music.paused) {
+      music.play();
+    } else {
+      music.pause();
+    }
+  }
+
+  // auto play (kadang iPhone butuh klik dulu)
+  document.body.addEventListener('click', () => {
+    music.play();
+  }, { once: true });
+
+</script>
+
+</body>
+</html>
